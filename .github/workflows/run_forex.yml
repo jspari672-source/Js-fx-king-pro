@@ -1,0 +1,37 @@
+name: JS FX King Pro
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '*/15 * * * *'
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-forex:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance pandas numpy requests
+
+      - name: Run Forex Algo
+        run: python forex_bot.py
+
+      - name: Save Bot State
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add js_alpha_fx_state.json || true
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update forex bot state" && git push)
