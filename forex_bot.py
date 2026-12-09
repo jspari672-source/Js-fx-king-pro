@@ -12,7 +12,7 @@ import requests
 # 3-Candle Catch-Up Logic + 4-Layer Smart Anti-Hunt Stop-Loss Engine
 # ==============================================================================
 CFG = {
-    "telegram_token": os.getenv("TELEGRAM_TOKEN", "9060320504:AAGmdFIW6jy9E3InqN88oLCiYHpbwKGWtMk").strip(),
+    "telegram_token": os.getenv("TELEGRAM_TOKEN", "").strip(),
     "telegram_chat_id": os.getenv("TELEGRAM_CHAT_ID", "8614440597").strip(),
     "state_file": "js_alpha_fx_state.json",
     "max_signals_per_run": 4,        # Ek baar ON hone par max 4 best signals
